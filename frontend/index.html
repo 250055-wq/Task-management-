@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow Pro | Rasmiy Vazifalar Boshqaruvi</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Chap yon panel (Sidebar) -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">TF</div>
+                <span>TaskFlow <b>Pro</b></span>
+            </div>
+            <nav class="menu">
+                <a href="#" class="menu-item active">📊 Ishchi Doska</a>
+                <a href="#" class="menu-item">👥 Jamoa A'zolari</a>
+                <a href="#" class="menu-item">📈 Hisobotlar</a>
+                <a href="#" class="menu-item">⚙️ Sozlamalar</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="status-dot"></div> Tizim faol (v1.0)
+            </div>
+        </aside>
+
+        <!-- Asosiy kontent qismi -->
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div>
+                    <h1>Vazifalar Boshqaruvi Tizimi</h1>
+                    <p class="subtitle">Jamoaviy loyihalar va topshiriqlar nazorati</p>
+                </div>
+                <div class="user-badge">
+                    <span class="avatar">JM</span>
+                    <span>Jamoa Boshqaruvchisi</span>
+                </div>
+            </header>
+
+            <!-- Statistika kartalari -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Jami Vazifalar</span>
+                    <h2 class="stat-value" id="totalCount">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Rejada (To Do)</span>
+                    <h2 class="stat-value text-blue" id="todoStat">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Jarayonda</span>
+                    <h2 class="stat-value text-amber" id="progressStat">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Yakunlangan</span>
+                    <h2 class="stat-value text-green" id="doneStat">0</h2>
+                </div>
+            </section>
+
+            <!-- Yangi vazifa qo'shish paneli -->
+            <section class="task-form-card">
+                <input type="text" id="taskTitle" placeholder="Vazifa mazmunini kiriting..." required>
+                <input type="text" id="taskAssignee" placeholder="Mas'ul xodim (F.I.Sh)">
+                <select id="taskPriority">
+                    <option value="Past">Past daraja</option>
+                    <option value="O'rta" selected>O'rta daraja</option>
+                    <option value="Yuqori">Yuqori daraja</option>
+                </select>
+                <button type="button" onclick="addTask()">+ Vazifa yaratish</button>
+            </section>
+
+            <!-- Kanban Doska -->
+            <section class="board">
+                <div class="column">
+                    <div class="col-header">
+                        <span class="col-title"><i class="dot dot-blue"></i> Rejada (To Do)</span>
+                        <span class="count" id="todoCount">0</span>
+                    </div>
+                    <div class="task-list" id="todoList"></div>
+                </div>
+
+                <div class="column">
+                    <div class="col-header">
+                        <span class="col-title"><i class="dot dot-amber"></i> Jarayonda (In Progress)</span>
+                        <span class="count" id="progressCount">0</span>
+                    </div>
+                    <div class="task-list" id="progressList"></div>
+                </div>
+
+                <div class="column">
+                    <div class="col-header">
+                        <span class="col-title"><i class="dot dot-green"></i> Bajarildi (Done)</span>
+                        <span class="count" id="doneCount">0</span>
+                    </div>
+                    <div class="task-list" id="doneList"></div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="./js/script.js"></script>
+</body>
+</html>
