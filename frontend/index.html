@@ -3,100 +3,101 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TaskFlow Pro | Rasmiy Vazifalar Boshqaruvi</title>
+    <title>TaskFlow Pro | Vazifalar Boshqaruvi</title>
     <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
     <div class="app-layout">
-        <!-- Chap yon panel (Sidebar) -->
+        <!-- Chap yon panel -->
         <aside class="sidebar">
             <div class="brand">
                 <div class="brand-icon">TF</div>
                 <span>TaskFlow <b>Pro</b></span>
             </div>
             <nav class="menu">
-                <a href="#" class="menu-item active">📊 Ishchi Doska</a>
-                <a href="#" class="menu-item">👥 Jamoa A'zolari</a>
-                <a href="#" class="menu-item">📈 Hisobotlar</a>
-                <a href="#" class="menu-item">⚙️ Sozlamalar</a>
+                <a href="index.html" class="menu-item active">📋 Ishchi Doska</a>
+                <a href="team.html" class="menu-item">👥 Jamoa A'zolari</a>
+                <a href="reports.html" class="menu-item">📊 Hisobotlar</a>
+                <a href="settings.html" class="menu-item">⚙️ Sozlamalar</a>
             </nav>
             <div class="sidebar-footer">
-                <div class="status-dot"></div> Tizim faol (v1.0)
+                <div class="status-dot"></div> Tizim faol (v2.0)
             </div>
         </aside>
 
-        <!-- Asosiy kontent qismi -->
-        <div class="main-wrapper">
-            <header class="topbar">
+        <!-- Asosiy kontent -->
+        <main class="main-content">
+            <header class="top-header">
                 <div>
-                    <h1>Vazifalar Boshqaruvi Tizimi</h1>
-                    <p class="subtitle">Jamoaviy loyihalar va topshiriqlar nazorati</p>
+                    <h1>Loyiha Vazifalari</h1>
+                    <p>Jamoaviy ish jarayonini real vaqtda boshqaring</p>
                 </div>
-                <div class="user-badge">
-                    <span class="avatar">JM</span>
-                    <span>Jamoa Boshqaruvchisi</span>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Vazifani qidirish...">
                 </div>
             </header>
 
-            <!-- Statistika kartalari -->
+            <!-- Statistika kartochkalari -->
             <section class="stats-grid">
                 <div class="stat-card">
-                    <span class="stat-label">Jami Vazifalar</span>
-                    <h2 class="stat-value" id="totalCount">0</h2>
+                    <span>Jami vazifalar</span>
+                    <h2 id="totalCount">0</h2>
                 </div>
                 <div class="stat-card">
-                    <span class="stat-label">Rejada (To Do)</span>
-                    <h2 class="stat-value text-blue" id="todoStat">0</h2>
+                    <span>Jarayonda</span>
+                    <h2 id="progressCount" style="color: #0284c7;">0</h2>
                 </div>
                 <div class="stat-card">
-                    <span class="stat-label">Jarayonda</span>
-                    <h2 class="stat-value text-amber" id="progressStat">0</h2>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-label">Yakunlangan</span>
-                    <h2 class="stat-value text-green" id="doneStat">0</h2>
+                    <span>Bajarilgan</span>
+                    <h2 id="doneCount" style="color: #16a34a;">0</h2>
                 </div>
             </section>
 
-            <!-- Yangi vazifa qo'shish paneli -->
-            <section class="task-form-card">
-                <input type="text" id="taskTitle" placeholder="Vazifa mazmunini kiriting..." required>
-                <input type="text" id="taskAssignee" placeholder="Mas'ul xodim (F.I.Sh)">
-                <select id="taskPriority">
-                    <option value="Past">Past daraja</option>
-                    <option value="O'rta" selected>O'rta daraja</option>
-                    <option value="Yuqori">Yuqori daraja</option>
+            <!-- Yangi vazifa qo'shish formasi -->
+            <section class="add-task-box">
+                <input type="text" id="taskTitle" placeholder="Yangi vazifa nomini yozing..." required>
+                <select id="taskAssignee">
+                    <option value="Team Lead">Team Lead</option>
+                    <option value="Sardor">Sardor</option>
+                    <option value="Shirin">Shirin</option>
+                    <option value="Nozima">Nozima</option>
+                    <option value="Sevara">Sevara</option>
                 </select>
-                <button type="button" onclick="addTask()">+ Vazifa yaratish</button>
+                <select id="taskPriority">
+                    <option value="Past">Past muhimlik</option>
+                    <option value="O'rta" selected>O'rta muhimlik</option>
+                    <option value="Yuqori">Yuqori muhimlik</option>
+                </select>
+                <button id="addTaskBtn">+ Qo'shish</button>
             </section>
 
             <!-- Kanban Doska -->
-            <section class="board">
-                <div class="column">
-                    <div class="col-header">
-                        <span class="col-title"><i class="dot dot-blue"></i> Rejada (To Do)</span>
-                        <span class="count" id="todoCount">0</span>
+            <section class="kanban-board">
+                <div class="kanban-column">
+                    <div class="column-header todo-border">
+                        <h3>📌 Rejada (To Do)</h3>
+                        <span class="badge" id="todoBadge">0</span>
                     </div>
                     <div class="task-list" id="todoList"></div>
                 </div>
 
-                <div class="column">
-                    <div class="col-header">
-                        <span class="col-title"><i class="dot dot-amber"></i> Jarayonda (In Progress)</span>
-                        <span class="count" id="progressCount">0</span>
+                <div class="kanban-column">
+                    <div class="column-header progress-border">
+                        <h3>⚡ Jarayonda (In Progress)</h3>
+                        <span class="badge" id="progressBadge">0</span>
                     </div>
                     <div class="task-list" id="progressList"></div>
                 </div>
 
-                <div class="column">
-                    <div class="col-header">
-                        <span class="col-title"><i class="dot dot-green"></i> Bajarildi (Done)</span>
-                        <span class="count" id="doneCount">0</span>
+                <div class="kanban-column">
+                    <div class="column-header done-border">
+                        <h3>✅ Bajarildi (Done)</h3>
+                        <span class="badge" id="doneBadge">0</span>
                     </div>
                     <div class="task-list" id="doneList"></div>
                 </div>
             </section>
-        </div>
+        </main>
     </div>
 
     <script src="./js/script.js"></script>
