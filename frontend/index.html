@@ -1,105 +1,142 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TaskFlow Pro | Vazifalar Boshqaruvi</title>
-    <link rel="stylesheet" href="./css/style.css">
+    <title>Vazifalar Boshqaruvi</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="app-layout">
-        <!-- Chap yon panel -->
+    <div class="app-container">
+        <!-- Chap menyu -->
         <aside class="sidebar">
-            <div class="brand">
-                <div class="brand-icon">TF</div>
-                <span>TaskFlow <b>Pro</b></span>
+            <div class="logo">
+                <span class="logo-icon">VB</span>
+                <h2>Vazifalar Boshqaruvi</h2>
             </div>
-            <nav class="menu">
-                <a href="index.html" class="menu-item active">📋 Ishchi Doska</a>
-                <a href="team.html" class="menu-item">👥 Jamoa A'zolari</a>
-                <a href="reports.html" class="menu-item">📊 Hisobotlar</a>
-                <a href="settings.html" class="menu-item">⚙️ Sozlamalar</a>
+            <nav class="nav-menu">
+                <button class="nav-item active" onclick="switchTab('board', this)">📋 Ishchi Doska</button>
+                <button class="nav-item" onclick="switchTab('team', this)">👥 Jamoa A'zolari</button>
+                <button class="nav-item" onclick="switchTab('reports', this)">📊 Hisobotlar</button>
+                <button class="nav-item" onclick="switchTab('settings', this)">⚙️ Sozlamalar</button>
             </nav>
-            <div class="sidebar-footer">
-                <div class="status-dot"></div> Tizim faol (v2.0)
+            <div class="server-status">
+                <span class="status-dot" id="serverDot"></span>
+                <span id="serverText">Server tekshirilmoqda...</span>
             </div>
         </aside>
 
-        <!-- Asosiy kontent -->
+        <!-- Asosiy qism -->
         <main class="main-content">
-            <header class="top-header">
-                <div>
-                    <h1>Loyiha Vazifalari</h1>
-                    <p>Jamoaviy ish jarayonini real vaqtda boshqaring</p>
-                </div>
-                <div class="search-box">
-                    <input type="text" id="searchInput" placeholder="Vazifani qidirish...">
-                </div>
-            </header>
-
-            <!-- Statistika kartochkalari -->
-            <section class="stats-grid">
-                <div class="stat-card">
-                    <span>Jami vazifalar</span>
-                    <h2 id="totalCount">0</h2>
-                </div>
-                <div class="stat-card">
-                    <span>Jarayonda</span>
-                    <h2 id="progressCount" style="color: #0284c7;">0</h2>
-                </div>
-                <div class="stat-card">
-                    <span>Bajarilgan</span>
-                    <h2 id="doneCount" style="color: #16a34a;">0</h2>
-                </div>
-            </section>
-
-            <!-- Yangi vazifa qo'shish formasi -->
-            <section class="add-task-box">
-                <input type="text" id="taskTitle" placeholder="Yangi vazifa nomini yozing..." required>
-                <select id="taskAssignee">
-                    <option value="Team Lead">Team Lead</option>
-                    <option value="Sardor">Sardor</option>
-                    <option value="Shirin">Shirin</option>
-                    <option value="Nozima">Nozima</option>
-                    <option value="Sevara">Sevara</option>
-                </select>
-                <select id="taskPriority">
-                    <option value="Past">Past muhimlik</option>
-                    <option value="O'rta" selected>O'rta muhimlik</option>
-                    <option value="Yuqori">Yuqori muhimlik</option>
-                </select>
-                <button id="addTaskBtn">+ Qo'shish</button>
-            </section>
-
-            <!-- Kanban Doska -->
-            <section class="kanban-board">
-                <div class="kanban-column">
-                    <div class="column-header todo-border">
-                        <h3>📌 Rejada (To Do)</h3>
-                        <span class="badge" id="todoBadge">0</span>
+            <!-- 1-BO'LIM: ISHCHI DOSKA -->
+            <div id="tab-board" class="tab-section active">
+                <header class="top-header">
+                    <div>
+                        <h1>Vazifalar Boshqaruvi</h1>
+                        <p>Jamoaviy ish jarayonini real vaqtda boshqaring</p>
                     </div>
-                    <div class="task-list" id="todoList"></div>
-                </div>
-
-                <div class="kanban-column">
-                    <div class="column-header progress-border">
-                        <h3>⚡ Jarayonda (In Progress)</h3>
-                        <span class="badge" id="progressBadge">0</span>
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Vazifa yoki ijrochini qidiring...">
                     </div>
-                    <div class="task-list" id="progressList"></div>
-                </div>
+                </header>
 
-                <div class="kanban-column">
-                    <div class="column-header done-border">
-                        <h3>✅ Bajarildi (Done)</h3>
-                        <span class="badge" id="doneBadge">0</span>
+                <section class="stats-grid">
+                    <div class="stat-card">
+                        <span>Jami vazifalar</span>
+                        <h2 id="totalCount">0</h2>
                     </div>
-                    <div class="task-list" id="doneList"></div>
+                    <div class="stat-card">
+                        <span>Jarayonda</span>
+                        <h2 id="progressCount" class="blue">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>Bajarilgan</span>
+                        <h2 id="doneCount" class="green">0</h2>
+                    </div>
+                </section>
+
+                <section class="add-task-bar">
+                    <input type="text" id="taskTitle" placeholder="Yangi vazifa nomini yozing...">
+                    <select id="taskAssignee">
+                        <option value="Nigora">Nigora (Frontend)</option>
+                        <option value="Shirin">Shirin (Frontend)</option>
+                        <option value="Nozima">Nozima (Backend API)</option>
+                        <option value="Sevara">Sevara (Database)</option>
+                    </select>
+                    <select id="taskPriority">
+                        <option value="O'rta muhimlik">O'rta muhimlik</option>
+                        <option value="Yuqori muhimlik">Yuqori muhimlik</option>
+                        <option value="Past muhimlik">Past muhimlik</option>
+                    </select>
+                    <button id="addTaskBtn" type="button">+ Qo'shish</button>
+                </section>
+
+                <section class="board-grid">
+                    <div class="board-column">
+                        <div class="column-header todo-border">
+                            <h3>📌 Rejada (To Do)</h3>
+                            <span class="badge" id="todoBadge">0</span>
+                        </div>
+                        <div class="task-list" id="todoList"></div>
+                    </div>
+
+                    <div class="board-column">
+                        <div class="column-header progress-border">
+                            <h3>⚡ Jarayonda (In Progress)</h3>
+                            <span class="badge" id="progressBadge">0</span>
+                        </div>
+                        <div class="task-list" id="progressList"></div>
+                    </div>
+
+                    <div class="board-column">
+                        <div class="column-header done-border">
+                            <h3>✅ Bajarildi (Done)</h3>
+                            <span class="badge" id="doneBadge">0</span>
+                        </div>
+                        <div class="task-list" id="doneList"></div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 2-BO'LIM: JAMOA A'ZOLARI -->
+            <div id="tab-team" class="tab-section" style="display: none;">
+                <header class="top-header">
+                    <div>
+                        <h1>Jamoa A'zolari</h1>
+                        <p>Har bir ishtirokchining loyihadagi roli va yuklamasi</p>
+                    </div>
+                </header>
+                <div class="team-grid" id="teamGrid"></div>
+            </div>
+
+            <!-- 3-BO'LIM: HISOBOTLAR -->
+            <div id="tab-reports" class="tab-section" style="display: none;">
+                <header class="top-header">
+                    <div>
+                        <h1>Loyiha Hisobotlari</h1>
+                        <p>Umumiy bajarilish ko'rsatkichlari va tahlil</p>
+                    </div>
+                </header>
+                <div class="report-card" id="reportBox"></div>
+            </div>
+
+            <!-- 4-BO'LIM: SOZLAMALAR -->
+            <div id="tab-settings" class="tab-section" style="display: none;">
+                <header class="top-header">
+                    <div>
+                        <h1>Tizim Sozlamalari</h1>
+                        <p>Loyiha va ma'lumotlar bazasi boshqaruvi</p>
+                    </div>
+                </header>
+                <div class="report-card">
+                    <h3>🗄️ Ma'lumotlar bazasi holati</h3>
+                    <p style="margin: 10px 0 20px; color: #475569;">Barcha vazifalar <b>backend/tasks.json</b> faylida real vaqtda saqlanadi.</p>
+                    <button class="btn-danger-lg" onclick="clearAllTasks()">🗑️ Barcha vazifalarni tozalash</button>
                 </div>
-            </section>
+            </div>
         </main>
     </div>
 
-    <script src="./js/script.js"></script>
+    <script src="js/script.js"></script>
 </body>
 </html>
