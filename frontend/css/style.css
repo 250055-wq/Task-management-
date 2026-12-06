@@ -1,34 +1,235 @@
-﻿/* === 1. SHISHA EFFEKTI (GLASSMORPHISM) === */
-.stat-card, .task-form, .column, .task-card, .member-card {
+﻿@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, rgba(224, 242, 254, 0.85), rgba(241, 245, 249, 0.85)),
+                url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80') center/cover fixed;
+    color: #0f172a;
+    min-height: 100vh;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Chap Sidebar */
+.sidebar {
+    width: 250px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-right: 1px solid rgba(255, 255, 255, 0.7);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    color: white;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+}
+
+.logo-text {
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.2;
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-item {
+    border: none;
+    background: transparent;
+    padding: 12px 16px;
+    border-radius: 10px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 500;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.nav-item:hover {
+    background: rgba(2, 132, 199, 0.08);
+    color: #0284c7;
+    transform: translateX(4px);
+}
+
+.nav-item.active {
+    background: linear-gradient(135deg, #0284c7, #0ea5e9);
+    color: white;
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.28);
+}
+
+/* Asosiy maydon */
+.main-content {
+    flex: 1;
+    padding: 32px;
+    max-width: 1400px;
+}
+
+.tab-section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.tab-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.top-header h1 {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.top-header p {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+/* === 1. SHISHA EFFEKTI (GLASSMORPHISM) === */
+.glass-card, .stat-card, .task-form, .board-col, .task-card, .member-card {
     background: rgba(255, 255, 255, 0.72) !important;
     backdrop-filter: blur(14px) saturate(150%);
     -webkit-backdrop-filter: blur(14px) saturate(150%);
     border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 16px;
     box-shadow: 0 8px 32px rgba(15, 23, 42, 0.06);
     transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
+/* Qidiruv va Inputlar */
+.search-box, input, select {
+    padding: 11px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(203, 213, 225, 0.8);
+    background: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.search-box {
+    width: 280px;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #0284c7;
+    box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.15);
+}
+
+/* Statistika kartochkalari */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    padding: 20px 24px;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.9) !important;
+    box-shadow: 0 12px 28px rgba(2, 132, 199, 0.12);
+}
+
+.stat-card span {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.stat-card h2 {
+    font-size: 32px;
+    margin-top: 8px;
+}
+
+.text-blue { color: #0284c7; }
+.text-green { color: #10b981; }
+
+/* Vazifa qo'shish formasi */
+.task-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 12px;
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #0284c7, #0ea5e9);
+    color: white;
+    border: none;
+    padding: 0 22px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
+}
+
+.btn-primary:active {
+    transform: scale(0.96);
+}
+
+/* Kanban Ustunlari */
+.board-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.board-col {
+    padding: 20px;
+    min-height: 420px;
+}
+
 /* === 4. USTUNLAR USTIGA KELINGANDA RANG-BARANG NUR SOCHISH === */
-/* 1-ustun: Rejada (To Do) - Sariq/Olovrang nur */
-.column:nth-child(1):hover {
-    border-color: rgba(245, 158, 11, 0.85);
-    box-shadow: 0 12px 30px rgba(245, 158, 11, 0.22), inset 0 0 15px rgba(245, 158, 11, 0.08);
-    transform: translateY(-4px);
-    background: rgba(255, 255, 255, 0.85) !important;
-}
-
-/* 2-ustun: Jarayonda (In Progress) - Ko'k nur */
-.column:nth-child(2):hover {
-    border-color: rgba(2, 132, 199, 0.85);
-    box-shadow: 0 12px 30px rgba(2, 132, 199, 0.25), inset 0 0 15px rgba(2, 132, 199, 0.08);
-    transform: translateY(-4px);
-    background: rgba(255, 255, 255, 0.85) !important;
-}
-
-/* 3-ustun: Bajarildi (Done) - Yashil nur */
-.column:nth-child(3):hover {
-    border-color: rgba(16, 185, 129, 0.85);
-    box-shadow: 0 12px 30px rgba(16, 185, 129, 0.25), inset 0 0 15px rgba(16, 185, 129, 0.08);
-    transform: translateY(-4px);
-    background: rgba(255, 255, 255, 0.85) !important;
-}
+/* 1-ustun: Rejada (To
