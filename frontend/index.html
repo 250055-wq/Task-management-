@@ -1,105 +1,167 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TaskFlow Pro | Vazifalar Boshqaruvi</title>
-    <link rel="stylesheet" href="./css/style.css">
+    <title>Vazifalar Boshqaruvi | TaskFlow Pro</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="app-layout">
-        <!-- Chap yon panel -->
+    <div class="app-container">
+        <!-- Chap menyu -->
         <aside class="sidebar">
-            <div class="brand">
-                <div class="brand-icon">TF</div>
-                <span>TaskFlow <b>Pro</b></span>
+            <div class="logo">
+                <div class="logo-icon">VB</div>
+                <div class="logo-text">Vazifalar<br>Boshqaruvi</div>
             </div>
-            <nav class="menu">
-                <a href="index.html" class="menu-item active">📋 Ishchi Doska</a>
-                <a href="team.html" class="menu-item">👥 Jamoa A'zolari</a>
-                <a href="reports.html" class="menu-item">📊 Hisobotlar</a>
-                <a href="settings.html" class="menu-item">⚙️ Sozlamalar</a>
+            <nav class="nav-menu">
+                <button class="nav-item active" onclick="switchTab('board', this)">📋 Ishchi Doska</button>
+                <button class="nav-item" onclick="switchTab('team', this)">👥 Jamoa A'zolari</button>
+                <button class="nav-item" onclick="switchTab('reports', this)">📊 Hisobotlar</button>
+                <button class="nav-item" onclick="switchTab('settings', this)">⚙️ Sozlamalar</button>
             </nav>
-            <div class="sidebar-footer">
-                <div class="status-dot"></div> Tizim faol (v2.0)
-            </div>
         </aside>
 
-        <!-- Asosiy kontent -->
+        <!-- Asosiy qism -->
         <main class="main-content">
-            <header class="top-header">
-                <div>
-                    <h1>Loyiha Vazifalari</h1>
-                    <p>Jamoaviy ish jarayonini real vaqtda boshqaring</p>
-                </div>
-                <div class="search-box">
-                    <input type="text" id="searchInput" placeholder="Vazifani qidirish...">
-                </div>
-            </header>
+            <!-- 1. ISHCHI DOSKA -->
+            <section id="board-section" class="tab-section active">
+                <header class="top-header">
+                    <div>
+                        <h1>Vazifalar Boshqaruvi</h1>
+                        <p>Jamoaviy ish jarayonini real vaqtda boshqaring</p>
+                    </div>
+                    <input type="text" id="searchInput" class="search-box" placeholder="Vazifa yoki ijrochini qidiring...">
+                </header>
 
-            <!-- Statistika kartochkalari -->
-            <section class="stats-grid">
-                <div class="stat-card">
-                    <span>Jami vazifalar</span>
-                    <h2 id="totalCount">0</h2>
+                <!-- Statistika -->
+                <div class="stats-grid">
+                    <div class="glass-card stat-card">
+                        <span>Jami vazifalar</span>
+                        <h2 id="totalCount">0</h2>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <span>Jarayonda</span>
+                        <h2 id="progressCount" class="text-blue">0</h2>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <span>Bajarilgan</span>
+                        <h2 id="doneCount" class="text-green">0</h2>
+                    </div>
                 </div>
-                <div class="stat-card">
-                    <span>Jarayonda</span>
-                    <h2 id="progressCount" style="color: #0284c7;">0</h2>
-                </div>
-                <div class="stat-card">
-                    <span>Bajarilgan</span>
-                    <h2 id="doneCount" style="color: #16a34a;">0</h2>
+
+                <!-- Yangi vazifa qo'shish -->
+                <form id="taskForm" class="glass-card task-form">
+                    <input type="text" id="taskTitle" placeholder="Yangi vazifa nomini yozing..." required>
+                    <select id="taskAssignee">
+                        <option value="Nigora (Frontend)">Nigora (Frontend)</option>
+                        <option value="Shirin (Frontend)">Shirin (Frontend)</option>
+                        <option value="Nozima (Backend)">Nozima (Backend)</option>
+                        <option value="Sevara (Database)">Sevara (Database)</option>
+                    </select>
+                    <select id="taskPriority">
+                        <option value="Past muhimlik">Past muhimlik</option>
+                        <option value="O'rta muhimlik" selected>O'rta muhimlik</option>
+                        <option value="Yuqori muhimlik">Yuqori muhimlik</option>
+                    </select>
+                    <button type="submit" class="btn-primary">+ Qo'shish</button>
+                </form>
+
+                <!-- Kanban ustunlari -->
+                <div class="board-grid">
+                    <div class="glass-card board-col col-todo">
+                        <div class="col-header border-orange">
+                            <span>📌 Rejada (To Do)</span>
+                            <span class="badge" id="todoBadge">0</span>
+                        </div>
+                        <div class="task-list" id="todoList"></div>
+                    </div>
+
+                    <div class="glass-card board-col col-progress">
+                        <div class="col-header border-blue">
+                            <span>⚡ Jarayonda (In Progress)</span>
+                            <span class="badge" id="progressBadge">0</span>
+                        </div>
+                        <div class="task-list" id="progressList"></div>
+                    </div>
+
+                    <div class="glass-card board-col col-done">
+                        <div class="col-header border-green">
+                            <span>✅ Bajarildi (Done)</span>
+                            <span class="badge" id="doneBadge">0</span>
+                        </div>
+                        <div class="task-list" id="doneList"></div>
+                    </div>
                 </div>
             </section>
 
-            <!-- Yangi vazifa qo'shish formasi -->
-            <section class="add-task-box">
-                <input type="text" id="taskTitle" placeholder="Yangi vazifa nomini yozing..." required>
-                <select id="taskAssignee">
-                    <option value="Team Lead">Team Lead</option>
-                    <option value="Sardor">Sardor</option>
-                    <option value="Shirin">Shirin</option>
-                    <option value="Nozima">Nozima</option>
-                    <option value="Sevara">Sevara</option>
-                </select>
-                <select id="taskPriority">
-                    <option value="Past">Past muhimlik</option>
-                    <option value="O'rta" selected>O'rta muhimlik</option>
-                    <option value="Yuqori">Yuqori muhimlik</option>
-                </select>
-                <button id="addTaskBtn">+ Qo'shish</button>
+            <!-- 2. JAMOA A'ZOLARI -->
+            <section id="team-section" class="tab-section">
+                <header class="top-header">
+                    <div>
+                        <h1>Jamoa A'zolari</h1>
+                        <p>Har bir ishtirokchining loyihadagi roli va yuklamasi</p>
+                    </div>
+                </header>
+                <div class="team-grid">
+                    <div class="glass-card member-card">
+                        <h3>👤 Nigora</h3>
+                        <p class="role">Frontend Dasturchi (UI/UX & Doska)</p>
+                    </div>
+                    <div class="glass-card member-card">
+                        <h3>👤 Shirin</h3>
+                        <p class="role">Frontend Dasturchi (Statistika & Qidiruv)</p>
+                    </div>
+                    <div class="glass-card member-card">
+                        <h3>👤 Nozima</h3>
+                        <p class="role">Backend Dasturchi (Node.js & REST API)</p>
+                    </div>
+                    <div class="glass-card member-card">
+                        <h3>👤 Sevara</h3>
+                        <p class="role">Database Mutaxassisi (SQLite Ma'lumotlar Bazasi)</p>
+                    </div>
+                </div>
             </section>
 
-            <!-- Kanban Doska -->
-            <section class="kanban-board">
-                <div class="kanban-column">
-                    <div class="column-header todo-border">
-                        <h3>📌 Rejada (To Do)</h3>
-                        <span class="badge" id="todoBadge">0</span>
+            <!-- 3. HISOBOTLAR -->
+            <section id="reports-section" class="tab-section">
+                <header class="top-header">
+                    <div>
+                        <h1>Hisobotlar</h1>
+                        <p>Loyiha samaradorligi va bajarilish ko'rsatkichlari</p>
                     </div>
-                    <div class="task-list" id="todoList"></div>
+                </header>
+                <div class="glass-card" style="padding: 25px;">
+                    <h3>Umumiy holat</h3>
+                    <p style="margin-top: 10px; color: #475569;">Barcha vazifalar avtomatik tarzda server va ma'lumotlar bazasi bilan sinxronlanmoqda.</p>
                 </div>
+            </section>
 
-                <div class="kanban-column">
-                    <div class="column-header progress-border">
-                        <h3>⚡ Jarayonda (In Progress)</h3>
-                        <span class="badge" id="progressBadge">0</span>
+            <!-- 4. SOZLAMALAR -->
+            <section id="settings-section" class="tab-section">
+                <header class="top-header">
+                    <div>
+                        <h1>Sozlamalar</h1>
+                        <p>Tizim va interfeys parametrlarini boshqarish</p>
                     </div>
-                    <div class="task-list" id="progressList"></div>
-                </div>
-
-                <div class="kanban-column">
-                    <div class="column-header done-border">
-                        <h3>✅ Bajarildi (Done)</h3>
-                        <span class="badge" id="doneBadge">0</span>
-                    </div>
-                    <div class="task-list" id="doneList"></div>
+                </header>
+                <div class="glass-card" style="padding: 25px;">
+                    <h3>Interfeys mavzusi</h3>
+                    <p style="margin-top: 10px; color: #475569;">Faol mavzu: <b>Glassmorphism Pro (Shaffof shisha dizayn)</b></p>
                 </div>
             </section>
         </main>
     </div>
 
-    <script src="./js/script.js"></script>
+    <script>
+        // Menyular o'rtasida o'tish
+        function switchTab(tabName, btn) {
+            document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabName + '-section').classList.add('active');
+            btn.classList.add('active');
+        }
+    </script>
+    <script src="js/script.js"></script>
 </body>
 </html>

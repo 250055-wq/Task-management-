@@ -1,100 +1,113 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Inter', sans-serif;
 }
 
 body {
-    min-height: 100vh;
+    background: linear-gradient(135deg, rgba(224, 242, 254, 0.85), rgba(241, 245, 249, 0.85)),
+                url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80') center/cover fixed;
     color: #0f172a;
-    background-color: #e0f2fe;
-    background-image: 
-        radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.45) 0px, transparent 50%),
-        radial-gradient(at 100% 0%, rgba(167, 139, 250, 0.45) 0px, transparent 50%),
-        radial-gradient(at 100% 100%, rgba(52, 211, 153, 0.35) 0px, transparent 50%);
-    background-attachment: fixed;
+    min-height: 100vh;
 }
 
-.app-layout {
+.app-container {
     display: flex;
     min-height: 100vh;
 }
 
-/* Sidebar */
+/* Chap Sidebar */
 .sidebar {
     width: 250px;
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(12px);
-    border-right: 1px solid rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-right: 1px solid rgba(255, 255, 255, 0.7);
     padding: 24px 16px;
     display: flex;
     flex-direction: column;
+    gap: 30px;
 }
 
-.brand {
+.logo {
     display: flex;
     align-items: center;
     gap: 12px;
-    font-size: 20px;
-    margin-bottom: 32px;
     padding: 0 8px;
 }
 
-.brand-icon {
-    width: 36px;
-    height: 36px;
-    background: linear-gradient(135deg, #0284c7, #6366f1);
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #0284c7, #0369a1);
     color: white;
     border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: bold;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
 }
 
-.menu {
+.logo-text {
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.2;
+}
+
+.nav-menu {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    flex: 1;
 }
 
-.menu-item {
-    text-decoration: none;
-    color: #475569;
+.nav-item {
+    border: none;
+    background: transparent;
     padding: 12px 16px;
     border-radius: 10px;
+    text-align: left;
+    font-size: 14px;
     font-weight: 500;
-    transition: 0.2s;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.25s ease;
 }
 
-.menu-item:hover, .menu-item.active {
-    background: #0284c7;
+.nav-item:hover {
+    background: rgba(2, 132, 199, 0.08);
+    color: #0284c7;
+    transform: translateX(4px);
+}
+
+.nav-item.active {
+    background: linear-gradient(135deg, #0284c7, #0ea5e9);
     color: white;
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.28);
 }
 
-.sidebar-footer {
-    font-size: 13px;
-    color: #64748b;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding-top: 16px;
-    border-top: 1px solid #e2e8f0;
-}
-
-.status-dot {
-    width: 8px;
-    height: 8px;
-    background: #22c55e;
-    border-radius: 50%;
-}
-
-/* Main Content */
+/* Asosiy maydon */
 .main-content {
     flex: 1;
-    padding: 28px 36px;
+    padding: 32px;
+    max-width: 1400px;
+}
+
+.tab-section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.tab-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .top-header {
@@ -106,24 +119,47 @@ body {
 
 .top-header h1 {
     font-size: 26px;
-    color: #0f172a;
+    font-weight: 700;
 }
 
 .top-header p {
-    color: #475569;
+    color: #64748b;
     font-size: 14px;
+    margin-top: 4px;
 }
 
-.search-box input {
-    padding: 10px 16px;
+/* === 1. SHISHA EFFEKTI (GLASSMORPHISM) === */
+.glass-card, .stat-card, .task-form, .board-col, .task-card, .member-card {
+    background: rgba(255, 255, 255, 0.72) !important;
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(15, 23, 42, 0.06);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Qidiruv va Inputlar */
+.search-box, input, select {
+    padding: 11px 16px;
     border-radius: 10px;
-    border: 1px solid #cbd5e1;
-    width: 260px;
-    outline: none;
-    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(203, 213, 225, 0.8);
+    background: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+    transition: all 0.2s ease;
 }
 
-/* Stats */
+.search-box {
+    width: 280px;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #0284c7;
+    box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.15);
+}
+
+/* Statistika kartochkalari */
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -132,144 +168,68 @@ body {
 }
 
 .stat-card {
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(10px);
-    padding: 20px;
-    border-radius: 14px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    padding: 20px 24px;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.9) !important;
+    box-shadow: 0 12px 28px rgba(2, 132, 199, 0.12);
 }
 
 .stat-card span {
-    font-size: 14px;
+    font-size: 13px;
     color: #64748b;
 }
 
 .stat-card h2 {
-    font-size: 28px;
-    margin-top: 6px;
+    font-size: 32px;
+    margin-top: 8px;
 }
 
-/* Add Task Form */
-.add-task-box {
-    display: flex;
+.text-blue { color: #0284c7; }
+.text-green { color: #10b981; }
+
+/* Vazifa qo'shish formasi */
+.task-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
     gap: 12px;
-    background: rgba(255, 255, 255, 0.9);
     padding: 16px;
-    border-radius: 14px;
     margin-bottom: 24px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
 }
 
-.add-task-box input {
-    flex: 1;
-    padding: 10px 14px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    outline: none;
-}
-
-.add-task-box select {
-    padding: 10px 14px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    background: white;
-}
-
-.add-task-box button {
-    padding: 10px 22px;
-    background: #0284c7;
+.btn-primary {
+    background: linear-gradient(135deg, #0284c7, #0ea5e9);
     color: white;
     border: none;
-    border-radius: 8px;
+    padding: 0 22px;
+    border-radius: 10px;
     font-weight: 600;
     cursor: pointer;
-    transition: 0.2s;
+    transition: all 0.2s ease;
 }
 
-.add-task-box button:hover {
-    background: #0369a1;
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
 }
 
-/* Kanban Board */
-.kanban-board {
+.btn-primary:active {
+    transform: scale(0.96);
+}
+
+/* Kanban Ustunlari */
+.board-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
 }
 
-.kanban-column {
-    background: rgba(255, 255, 255, 0.75);
-    backdrop-filter: blur(10px);
-    border-radius: 14px;
-    padding: 16px;
+.board-col {
+    padding: 20px;
     min-height: 420px;
 }
 
-.column-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 12px;
-    margin-bottom: 16px;
-    border-bottom: 3px solid #cbd5e1;
-}
-
-.todo-border { border-color: #f59e0b; }
-.progress-border { border-color: #0284c7; }
-.done-border { border-color: #22c55e; }
-
-.badge {
-    background: #e2e8f0;
-    padding: 2px 10px;
-    border-radius: 12px;
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.task-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.task-card {
-    background: white;
-    padding: 14px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    border-left: 4px solid #0284c7;
-}
-
-.task-meta {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    color: #64748b;
-    margin-bottom: 8px;
-}
-
-.task-title {
-    font-size: 15px;
-    font-weight: 600;
-    margin-bottom: 12px;
-}
-
-.task-actions {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-}
-
-.btn-sm {
-    padding: 4px 8px;
-    font-size: 12px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    background: #f1f5f9;
-    color: #334155;
-}
-
-.btn-sm:hover { background: #e2e8f0; }
-.btn-del { background: #fee2e2; color: #dc2626; }
-.btn-del:hover { background: #fecaca; }
+/* === 4. USTUNLAR USTIGA KELINGANDA RANG-BARANG NUR SOCHISH === */
+/* 1-ustun: Rejada (To
