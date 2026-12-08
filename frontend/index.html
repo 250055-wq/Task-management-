@@ -1,167 +1,654 @@
 ﻿<!DOCTYPE html>
-<html lang="uz">
+<html lang="uz" class="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vazifalar Boshqaruvi | TaskFlow Pro</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <title>TaskFlow Pro UZ v2 — To'liq Samaradorlik Markazi</title>
+  <link rel="manifest" href="manifest.json" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            accent: {
+              50: 'var(--accent-50)',
+              100: 'var(--accent-100)',
+              500: 'var(--accent-500)',
+              600: 'var(--accent-600)',
+              700: 'var(--accent-700)',
+            }
+          }
+        }
+      }
+    }
+  </script>
 </head>
-<body>
-    <div class="app-container">
-        <!-- Chap menyu -->
-        <aside class="sidebar">
-            <div class="logo">
-                <div class="logo-icon">VB</div>
-                <div class="logo-text">Vazifalar<br>Boshqaruvi</div>
-            </div>
-            <nav class="nav-menu">
-                <button class="nav-item active" onclick="switchTab('board', this)">📋 Ishchi Doska</button>
-                <button class="nav-item" onclick="switchTab('team', this)">👥 Jamoa A'zolari</button>
-                <button class="nav-item" onclick="switchTab('reports', this)">📊 Hisobotlar</button>
-                <button class="nav-item" onclick="switchTab('settings', this)">⚙️ Sozlamalar</button>
-            </nav>
-        </aside>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col lg:flex-row overflow-x-hidden transition-colors duration-200">
 
-        <!-- Asosiy qism -->
-        <main class="main-content">
-            <!-- 1. ISHCHI DOSKA -->
-            <section id="board-section" class="tab-section active">
-                <header class="top-header">
-                    <div>
-                        <h1>Vazifalar Boshqaruvi</h1>
-                        <p>Jamoaviy ish jarayonini real vaqtda boshqaring</p>
-                    </div>
-                    <input type="text" id="searchInput" class="search-box" placeholder="Vazifa yoki ijrochini qidiring...">
-                </header>
+  <div id="sidebarOverlay" onclick="toggleSidebar(false)" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden lg:hidden"></div>
 
-                <!-- Statistika -->
-                <div class="stats-grid">
-                    <div class="glass-card stat-card">
-                        <span>Jami vazifalar</span>
-                        <h2 id="totalCount">0</h2>
-                    </div>
-                    <div class="glass-card stat-card">
-                        <span>Jarayonda</span>
-                        <h2 id="progressCount" class="text-blue">0</h2>
-                    </div>
-                    <div class="glass-card stat-card">
-                        <span>Bajarilgan</span>
-                        <h2 id="doneCount" class="text-green">0</h2>
-                    </div>
-                </div>
-
-                <!-- Yangi vazifa qo'shish -->
-                <form id="taskForm" class="glass-card task-form">
-                    <input type="text" id="taskTitle" placeholder="Yangi vazifa nomini yozing..." required>
-                    <select id="taskAssignee">
-                        <option value="Nigora (Frontend)">Nigora (Frontend)</option>
-                        <option value="Shirin (Frontend)">Shirin (Frontend)</option>
-                        <option value="Nozima (Backend)">Nozima (Backend)</option>
-                        <option value="Sevara (Database)">Sevara (Database)</option>
-                    </select>
-                    <select id="taskPriority">
-                        <option value="Past muhimlik">Past muhimlik</option>
-                        <option value="O'rta muhimlik" selected>O'rta muhimlik</option>
-                        <option value="Yuqori muhimlik">Yuqori muhimlik</option>
-                    </select>
-                    <button type="submit" class="btn-primary">+ Qo'shish</button>
-                </form>
-
-                <!-- Kanban ustunlari -->
-                <div class="board-grid">
-                    <div class="glass-card board-col col-todo">
-                        <div class="col-header border-orange">
-                            <span>📌 Rejada (To Do)</span>
-                            <span class="badge" id="todoBadge">0</span>
-                        </div>
-                        <div class="task-list" id="todoList"></div>
-                    </div>
-
-                    <div class="glass-card board-col col-progress">
-                        <div class="col-header border-blue">
-                            <span>⚡ Jarayonda (In Progress)</span>
-                            <span class="badge" id="progressBadge">0</span>
-                        </div>
-                        <div class="task-list" id="progressList"></div>
-                    </div>
-
-                    <div class="glass-card board-col col-done">
-                        <div class="col-header border-green">
-                            <span>✅ Bajarildi (Done)</span>
-                            <span class="badge" id="doneBadge">0</span>
-                        </div>
-                        <div class="task-list" id="doneList"></div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 2. JAMOA A'ZOLARI -->
-            <section id="team-section" class="tab-section">
-                <header class="top-header">
-                    <div>
-                        <h1>Jamoa A'zolari</h1>
-                        <p>Har bir ishtirokchining loyihadagi roli va yuklamasi</p>
-                    </div>
-                </header>
-                <div class="team-grid">
-                    <div class="glass-card member-card">
-                        <h3>👤 Nigora</h3>
-                        <p class="role">Frontend Dasturchi (UI/UX & Doska)</p>
-                    </div>
-                    <div class="glass-card member-card">
-                        <h3>👤 Shirin</h3>
-                        <p class="role">Frontend Dasturchi (Statistika & Qidiruv)</p>
-                    </div>
-                    <div class="glass-card member-card">
-                        <h3>👤 Nozima</h3>
-                        <p class="role">Backend Dasturchi (Node.js & REST API)</p>
-                    </div>
-                    <div class="glass-card member-card">
-                        <h3>👤 Sevara</h3>
-                        <p class="role">Database Mutaxassisi (SQLite Ma'lumotlar Bazasi)</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 3. HISOBOTLAR -->
-            <section id="reports-section" class="tab-section">
-                <header class="top-header">
-                    <div>
-                        <h1>Hisobotlar</h1>
-                        <p>Loyiha samaradorligi va bajarilish ko'rsatkichlari</p>
-                    </div>
-                </header>
-                <div class="glass-card" style="padding: 25px;">
-                    <h3>Umumiy holat</h3>
-                    <p style="margin-top: 10px; color: #475569;">Barcha vazifalar avtomatik tarzda server va ma'lumotlar bazasi bilan sinxronlanmoqda.</p>
-                </div>
-            </section>
-
-            <!-- 4. SOZLAMALAR -->
-            <section id="settings-section" class="tab-section">
-                <header class="top-header">
-                    <div>
-                        <h1>Sozlamalar</h1>
-                        <p>Tizim va interfeys parametrlarini boshqarish</p>
-                    </div>
-                </header>
-                <div class="glass-card" style="padding: 25px;">
-                    <h3>Interfeys mavzusi</h3>
-                    <p style="margin-top: 10px; color: #475569;">Faol mavzu: <b>Glassmorphism Pro (Shaffof shisha dizayn)</b></p>
-                </div>
-            </section>
-        </main>
+  <!-- CHAP SIDEBAR -->
+  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transition-transform duration-300 -translate-x-full lg:translate-x-0 shrink-0">
+    <div class="p-5 flex items-center justify-between border-b border-slate-100 dark:border-slate-800">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-accent-600 text-white flex items-center justify-center shadow-lg shadow-accent-600/25">
+          <i data-lucide="layers" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="font-display font-extrabold text-lg tracking-tight leading-none">TaskFlow <span class="text-accent-600">Pro</span> <span class="text-[10px] px-1.5 py-0.5 rounded bg-accent-100 text-accent-700 dark:bg-accent-950 dark:text-accent-400">v2</span></h1>
+          <span class="text-[11px] font-medium text-slate-400">Samaradorlik Markazi</span>
+        </div>
+      </div>
+      <button onclick="toggleSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
     </div>
 
-    <script>
-        // Menyular o'rtasida o'tish
-        function switchTab(tabName, btn) {
-            document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
-            document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
-            document.getElementById(tabName + '-section').classList.add('active');
-            btn.classList.add('active');
-        }
-    </script>
-    <script src="js/script.js"></script>
+    <!-- Geymifikatsiya / Profil darajasi -->
+    <div class="p-4 mx-3 mt-3 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 dark:from-slate-800 dark:to-slate-900 text-white shadow-md">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2">
+          <span id="userLevelBadge" class="px-2 py-0.5 text-[11px] font-bold rounded-md bg-accent-600 text-white">1-daraja</span>
+          <span id="userRankTitle" class="text-xs font-semibold text-slate-300">Boshlovchi</span>
+        </div>
+        <div class="flex items-center gap-1 text-amber-400 text-xs font-bold" title="Kunlik seriya">
+          <i data-lucide="flame" class="w-3.5 h-3.5 fill-amber-400"></i>
+          <span id="streakCount">1</span> kun
+        </div>
+      </div>
+      <div class="w-full h-1.5 bg-slate-700 rounded-full overflow-hidden mb-1">
+        <div id="xpProgressBar" class="h-full bg-accent-500 transition-all duration-500" style="width: 20%"></div>
+      </div>
+      <div class="flex justify-between text-[10px] text-slate-400">
+        <span id="xpText">20 / 100 XP</span>
+        <span>Keyingi darajagacha</span>
+      </div>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-3 py-4 space-y-6">
+      <!-- Ko'rinishlar -->
+      <div>
+        <p class="px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Ishchi ko'rinishlar</p>
+        <nav class="space-y-1">
+          <button onclick="switchView('list')" data-view="list" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors bg-accent-50 text-accent-600 dark:bg-accent-500/10 dark:text-accent-500">
+            <span class="flex items-center gap-2.5"><i data-lucide="list-checks" class="w-4 h-4"></i> Vazifalar ro'yxati</span>
+            <kbd class="text-[10px] px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 text-slate-400 border border-slate-200 dark:border-slate-700">1</kbd>
+          </button>
+          <button onclick="switchView('kanban')" data-view="kanban" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">
+            <span class="flex items-center gap-2.5"><i data-lucide="kanban" class="w-4 h-4"></i> Kanban doskasi</span>
+            <kbd class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-400">2</kbd>
+          </button>
+          <button onclick="switchView('calendar')" data-view="calendar" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">
+            <span class="flex items-center gap-2.5"><i data-lucide="calendar-days" class="w-4 h-4"></i> Kalendar reja</span>
+            <kbd class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-400">3</kbd>
+          </button>
+          <button onclick="switchView('matrix')" data-view="matrix" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">
+            <span class="flex items-center gap-2.5"><i data-lucide="grid-2x2" class="w-4 h-4"></i> Eyzenxauer matritsasi</span>
+            <kbd class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-400">4</kbd>
+          </button>
+          <button onclick="switchView('timeline')" data-view="timeline" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">
+            <span class="flex items-center gap-2.5"><i data-lucide="gantt-chart" class="w-4 h-4"></i> Vaqt shkalasi</span>
+            <kbd class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-400">5</kbd>
+          </button>
+          <button onclick="switchView('analytics')" data-view="analytics" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">
+            <span class="flex items-center gap-2.5"><i data-lucide="bar-chart-3" class="w-4 h-4"></i> Analitika & Byudjet</span>
+            <kbd class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-400">6</kbd>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Aqlli filtrlar & Savat -->
+      <div>
+        <p class="px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Aqlli saralash</p>
+        <div class="space-y-1">
+          <button onclick="setQuickFilter('all')" data-qfilter="all" class="qfilter-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">
+            <span class="flex items-center gap-2.5"><i data-lucide="inbox" class="w-4 h-4 text-accent-600"></i> Barcha vazifalar</span>
+            <span id="count-all" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-white dark:bg-slate-700">0</span>
+          </button>
+          <button onclick="setQuickFilter('today')" data-qfilter="today" class="qfilter-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60">
+            <span class="flex items-center gap-2.5"><i data-lucide="sun" class="w-4 h-4 text-amber-500"></i> Bugungi</span>
+            <span id="count-today" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800">0</span>
+          </button>
+          <button onclick="setQuickFilter('starred')" data-qfilter="starred" class="qfilter-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60">
+            <span class="flex items-center gap-2.5"><i data-lucide="star" class="w-4 h-4 text-yellow-500"></i> Muhim (Yulduzli)</span>
+            <span id="count-starred" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800">0</span>
+          </button>
+          <button onclick="setQuickFilter('overdue')" data-qfilter="overdue" class="qfilter-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60">
+            <span class="flex items-center gap-2.5"><i data-lucide="alert-circle" class="w-4 h-4 text-rose-500"></i> Muddati o'tgan</span>
+            <span id="count-overdue" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400">0</span>
+          </button>
+          <button onclick="setQuickFilter('completed')" data-qfilter="completed" class="qfilter-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60">
+            <span class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i> Bajarilganlar</span>
+            <span id="count-completed" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800">0</span>
+          </button>
+          <button onclick="switchView('trash')" data-view="trash" class="nav-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60">
+            <span class="flex items-center gap-2.5"><i data-lucide="trash-2" class="w-4 h-4 text-slate-400"></i> Savat (O'chirilgan)</span>
+            <span id="count-trash" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Kategoriyalar -->
+      <div>
+        <div class="px-3 flex items-center justify-between mb-2">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Kategoriyalar</p>
+          <button onclick="openCategoryModal()" class="text-xs text-accent-600 hover:underline font-medium">+ Yangi</button>
+        </div>
+        <div id="categoryListSidebar" class="space-y-1"></div>
+      </div>
+    </div>
+
+    <!-- Pastki Sozlamalar & Eksport -->
+    <div class="p-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+      <div class="flex items-center justify-between px-2 py-1">
+        <span class="text-xs font-medium text-slate-500">Urg'u rangi:</span>
+        <div class="flex items-center gap-1.5">
+          <button onclick="setAccentTheme('indigo')" class="w-4 h-4 rounded-full bg-indigo-600 hover:scale-110 transition-transform" title="Indigo"></button>
+          <button onclick="setAccentTheme('emerald')" class="w-4 h-4 rounded-full bg-emerald-600 hover:scale-110 transition-transform" title="Zumrad"></button>
+          <button onclick="setAccentTheme('rose')" class="w-4 h-4 rounded-full bg-rose-600 hover:scale-110 transition-transform" title="Atirgul"></button>
+          <button onclick="setAccentTheme('amber')" class="w-4 h-4 rounded-full bg-amber-600 hover:scale-110 transition-transform" title="Qahrabo"></button>
+          <button onclick="setAccentTheme('cyan')" class="w-4 h-4 rounded-full bg-cyan-600 hover:scale-110 transition-transform" title="Moviy"></button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-1.5">
+        <button onclick="exportData('json')" class="flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i> JSON
+        </button>
+        <button onclick="exportData('csv')" class="flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+          <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> CSV
+        </button>
+        <label class="flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer">
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i> Import
+          <input type="file" accept=".json" onchange="importData(event)" class="hidden">
+        </label>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ASOSIY KONTENT -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="sticky top-0 z-30 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 lg:px-8 py-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 flex-1 min-w-[240px]">
+          <button onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+
+          <div class="relative flex-1 max-w-md">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="globalSearch" type="text" oninput="renderAll()" placeholder="Vazifa, teg (#ish) yoki izoh bo'yicha qidirish... ( / )"
+              class="w-full pl-10 pr-8 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-transparent focus:border-accent-500 focus:bg-white dark:focus:bg-slate-900 focus:outline-none transition-all">
+            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+              <i data-lucide="x-circle" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="openTemplatesModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="Tayyor loyiha shablonlari">
+            <i data-lucide="layout-template" class="w-4 h-4 text-accent-600"></i>
+            <span class="hidden sm:inline">Shablonlar</span>
+          </button>
+
+          <button onclick="requestNotificationPermission()" id="notifBtn" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="Brauzer bildirishnomalarini yoqish">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+          </button>
+
+          <button onclick="toggleRightPanel()" class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400 border border-rose-200/60 dark:border-rose-800/40 hover:bg-rose-100 transition-colors">
+            <i data-lucide="timer" class="w-4 h-4"></i>
+            <span id="headerTimerDisplay">25:00</span>
+          </button>
+
+          <button onclick="openShortcutsModal()" class="hidden sm:flex p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            <i data-lucide="keyboard" class="w-4 h-4"></i>
+          </button>
+
+          <button onclick="toggleDarkMode()" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+          </button>
+
+          <button onclick="openTaskModal()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-accent-600 hover:bg-accent-700 text-white text-sm font-semibold shadow-sm shadow-accent-600/25 transition-all active:scale-95">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Yangi vazifa</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Aqlli NLP Tezkor Qo'shish satri -->
+      <form onsubmit="handleQuickAdd(event)" class="mt-3 flex items-center gap-2 bg-slate-50 dark:bg-slate-800/50 p-1.5 rounded-xl border border-slate-200/80 dark:border-slate-800">
+        <i data-lucide="sparkles" class="w-4 h-4 text-accent-600 ml-2 shrink-0"></i>
+        <input id="quickAddInput" type="text" placeholder="NLP yozuv: 'Ertaga soat 14:30 da mijoz bilan uchrashuv !yuqori #Ish'..."
+          class="flex-1 bg-transparent text-sm px-2 py-1 focus:outline-none placeholder:text-slate-400">
+        <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-700 text-white text-xs font-semibold hover:opacity-90 transition-opacity">
+          Qo'shish
+        </button>
+      </form>
+    </header>
+
+    <div class="flex-1 flex flex-col xl:flex-row">
+      <main class="flex-1 p-4 lg:p-6 max-w-full overflow-x-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 id="viewTitle" class="font-display font-bold text-xl lg:text-2xl">Barcha vazifalar</h2>
+            <p id="viewSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Bugungi rejalaringizni samarali boshqaring</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="bulkActionsBar" class="hidden items-center gap-1.5 bg-accent-50 dark:bg-accent-950/60 border border-accent-200 dark:border-accent-800 px-3 py-1.5 rounded-xl">
+              <span id="selectedCountText" class="text-xs font-bold text-accent-700 dark:text-accent-400 mr-1">0 ta tanlandi</span>
+              <button onclick="bulkComplete()" class="p-1 text-emerald-600 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 rounded" title="Bajarildi">
+                <i data-lucide="check-check" class="w-4 h-4"></i>
+              </button>
+              <button onclick="bulkDelete()" class="p-1 text-rose-600 hover:bg-rose-100 dark:hover:bg-rose-900/40 rounded" title="Savatga tashlash">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+              <button onclick="clearSelection()" class="p-1 text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800 rounded" title="Bekor qilish">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <select id="priorityFilter" onchange="renderAll()" class="text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 focus:outline-none">
+              <option value="all">Barcha ustuvorliklar</option>
+              <option value="high">🔴 Yuqori</option>
+              <option value="medium">🟡 O'rta</option>
+              <option value="low">🟢 Past</option>
+            </select>
+
+            <select id="sortBy" onchange="renderAll()" class="text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 focus:outline-none">
+              <option value="newest">Yangi qo'shilganlar</option>
+              <option value="dueDate">Muddati bo'yicha</option>
+              <option value="priority">Ustuvorlik bo'yicha</option>
+              <option value="budget">Byudjet bo'yicha</option>
+              <option value="alphabet">Alifbo (A-Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 1. RO'YXAT -->
+        <section id="view-list" class="view-section space-y-2.5"></section>
+
+        <!-- 2. KANBAN -->
+        <section id="view-kanban" class="view-section hidden">
+          <div class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-4 gap-4">
+            <div class="kanban-col bg-slate-100/80 dark:bg-slate-900/60 rounded-2xl p-3.5 border border-slate-200/70 dark:border-slate-800 flex flex-col min-h-[480px]"
+                 ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="dropTask(event, 'todo')">
+              <div class="flex items-center justify-between mb-3 px-1">
+                <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span><h3 class="font-bold text-sm">Kutilmoqda</h3></div>
+                <span id="kanban-count-todo" class="text-xs font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 text-slate-500">0</span>
+              </div>
+              <div id="kanban-todo" class="space-y-2.5 flex-1"></div>
+            </div>
+
+            <div class="kanban-col bg-blue-50/50 dark:bg-blue-950/10 rounded-2xl p-3.5 border border-blue-200/60 dark:border-blue-900/30 flex flex-col min-h-[480px]"
+                 ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="dropTask(event, 'inprogress')">
+              <div class="flex items-center justify-between mb-3 px-1">
+                <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span><h3 class="font-bold text-sm">Jarayonda</h3></div>
+                <span id="kanban-count-inprogress" class="text-xs font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 text-blue-600">0</span>
+              </div>
+              <div id="kanban-inprogress" class="space-y-2.5 flex-1"></div>
+            </div>
+
+            <div class="kanban-col bg-amber-50/50 dark:bg-amber-950/10 rounded-2xl p-3.5 border border-amber-200/60 dark:border-amber-900/30 flex flex-col min-h-[480px]"
+                 ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="dropTask(event, 'review')">
+              <div class="flex items-center justify-between mb-3 px-1">
+                <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span><h3 class="font-bold text-sm">Tekshiruvda</h3></div>
+                <span id="kanban-count-review" class="text-xs font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 text-amber-600">0</span>
+              </div>
+              <div id="kanban-review" class="space-y-2.5 flex-1"></div>
+            </div>
+
+            <div class="kanban-col bg-emerald-50/50 dark:bg-emerald-950/10 rounded-2xl p-3.5 border border-emerald-200/60 dark:border-emerald-900/30 flex flex-col min-h-[480px]"
+                 ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="dropTask(event, 'done')">
+              <div class="flex items-center justify-between mb-3 px-1">
+                <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span><h3 class="font-bold text-sm">Bajarildi</h3></div>
+                <span id="kanban-count-done" class="text-xs font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 text-emerald-600">0</span>
+              </div>
+              <div id="kanban-done" class="space-y-2.5 flex-1"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. KALENDAR -->
+        <section id="view-calendar" class="view-section hidden">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
+            <div class="flex items-center justify-between mb-4">
+              <h3 id="calendarMonthTitle" class="font-display font-bold text-lg">Dekabr 2026</h3>
+              <div class="flex items-center gap-1.5">
+                <button onclick="changeCalendarMonth(-1)" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+                <button onclick="resetCalendarMonth()" class="px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">Bugun</button>
+                <button onclick="changeCalendarMonth(1)" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+            <div class="grid grid-cols-7 gap-1 text-center text-xs font-bold text-slate-400 pb-2">
+              <div>Dush</div><div>Sesh</div><div>Chor</div><div>Pay</div><div>Jum</div><div>Shan</div><div>Yak</div>
+            </div>
+            <div id="calendarGrid" class="grid grid-cols-7 gap-1.5"></div>
+          </div>
+        </section>
+
+        <!-- 4. EYZENXAUER MATRITSASI -->
+        <section id="view-matrix" class="view-section hidden">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/50 rounded-2xl p-4">
+              <div class="flex items-center justify-between mb-3">
+                <div><span class="text-[11px] font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">1-Kvadrant • Hoziroq bajaring</span><h3 class="font-bold text-base">Muhim va Shoshilinch</h3></div>
+                <span id="matrix-count-q1" class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-600 text-white">0</span>
+              </div>
+              <div id="matrix-q1" class="space-y-2 min-h-[180px]"></div>
+            </div>
+            <div class="bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-900/50 rounded-2xl p-4">
+              <div class="flex items-center justify-between mb-3">
+                <div><span class="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">2-Kvadrant • Rejalashtiring</span><h3 class="font-bold text-base">Muhim, lekin Shoshilinch emas</h3></div>
+                <span id="matrix-count-q2" class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-600 text-white">0</span>
+              </div>
+              <div id="matrix-q2" class="space-y-2 min-h-[180px]"></div>
+            </div>
+            <div class="bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/50 rounded-2xl p-4">
+              <div class="flex items-center justify-between mb-3">
+                <div><span class="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">3-Kvadrant • Tez bitiring</span><h3 class="font-bold text-base">Shoshilinch, lekin Muhim emas</h3></div>
+                <span id="matrix-count-q3" class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-600 text-white">0</span>
+              </div>
+              <div id="matrix-q3" class="space-y-2 min-h-[180px]"></div>
+            </div>
+            <div class="bg-slate-100/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+              <div class="flex items-center justify-between mb-3">
+                <div><span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">4-Kvadrant • Keyinga qoldiring</span><h3 class="font-bold text-base">Muhim ham, Shoshilinch ham emas</h3></div>
+                <span id="matrix-count-q4" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-600 text-white">0</span>
+              </div>
+              <div id="matrix-q4" class="space-y-2 min-h-[180px]"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. VAQT SHKALASI (TIMELINE) -->
+        <section id="view-timeline" class="view-section hidden">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5">
+            <h3 class="font-bold text-base mb-4">Vazifalar xronologik vaqt shkalasi</h3>
+            <div id="timelineContainer" class="space-y-4 border-l-2 border-accent-500/30 ml-3 pl-6"></div>
+          </div>
+        </section>
+
+        <!-- 6. ANALITIKA VA BYUDJET -->
+        <section id="view-analytics" class="view-section hidden space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-display font-bold text-lg">Samaradorlik va Byudjet xulosasi</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Hisobotni oddiy matn, Telegram formati yoki .txt fayl ko'rinishida oling</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="copySummaryReport()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-accent-600 hover:bg-accent-700 text-white text-xs font-semibold shadow-sm transition-all active:scale-95">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+                <span>Nusxalash</span>
+              </button>
+              <button onclick="copyTelegramReport()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold shadow-sm transition-all active:scale-95">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Telegram format</span>
+              </button>
+              <button onclick="downloadSummaryReportTxt()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white text-xs font-semibold shadow-sm transition-all active:scale-95">
+                <i data-lucide="file-text" class="w-4 h-4"></i>
+                <span>.TXT yuklash</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+              <p class="text-xs text-slate-500 font-medium">Jami vazifalar</p>
+              <p id="stat-total" class="text-2xl font-display font-extrabold mt-1">0</p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+              <p class="text-xs text-slate-500 font-medium">Samaradorlik darajasi</p>
+              <p id="stat-rate" class="text-2xl font-display font-extrabold text-emerald-600 mt-1">0%</p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+              <p class="text-xs text-slate-500 font-medium">Jami byudjet / xarajat</p>
+              <p id="stat-budget" class="text-2xl font-display font-extrabold text-amber-600 mt-1">0 so'm</p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+              <p class="text-xs text-slate-500 font-medium">To'plangan XP</p>
+              <p id="stat-xp" class="text-2xl font-display font-extrabold text-accent-600 mt-1">0 XP</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+              <h3 class="font-bold text-base mb-4">Kategoriyalar bo'yicha taqsimot</h3>
+              <div id="analyticsCategoryBars" class="space-y-3"></div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+              <h3 class="font-bold text-base mb-4">Ustuvorlik darajasi tahlili</h3>
+              <div id="analyticsPriorityBars" class="space-y-4"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. SAVAT (TRASH BIN) -->
+        <section id="view-trash" class="view-section hidden">
+          <div class="flex items-center justify-between mb-4">
+            <p class="text-xs text-slate-500">Savatdagi vazifalarni tiklashingiz yoki butunlay o'chirishingiz mumkin.</p>
+            <button onclick="emptyTrash()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">Savatni tozalash</button>
+          </div>
+          <div id="trashList" class="space-y-2.5"></div>
+        </section>
+      </main>
+
+      <!-- O'NG PANEL: POMODORO + ODATLAR + QAYDLAR + FAOLLIK JURNALI -->
+      <aside id="rightPanel" class="w-full xl:w-80 border-t xl:border-t-0 xl:border-l border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-6 shrink-0">
+        <!-- Pomodoro -->
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800">
+          <div class="flex items-center justify-between mb-3">
+            <span class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">
+              <i data-lucide="flame" class="w-4 h-4"></i> Fokus Taymer
+            </span>
+            <span id="pomodoroSessionCount" class="text-xs font-semibold text-slate-400">0 sessiya</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1 bg-slate-200/70 dark:bg-slate-900 p-1 rounded-xl mb-4">
+            <button onclick="setTimerMode('focus')" id="tmode-focus" class="timer-mode-btn py-1 text-xs font-semibold rounded-lg bg-white dark:bg-slate-800 shadow-xs">Fokus 25</button>
+            <button onclick="setTimerMode('short')" id="tmode-short" class="timer-mode-btn py-1 text-xs font-semibold rounded-lg text-slate-500">Qisqa 5</button>
+            <button onclick="setTimerMode('long')" id="tmode-long" class="timer-mode-btn py-1 text-xs font-semibold rounded-lg text-slate-500">Uzun 15</button>
+          </div>
+
+          <div class="text-center my-3">
+            <div id="timerDisplay" class="font-display font-extrabold text-4xl tracking-tight tabular-nums">25:00</div>
+            <p id="activeFocusTaskName" class="text-xs text-slate-500 mt-1 truncate">Vazifa tanlanmagan</p>
+          </div>
+
+          <div class="flex items-center justify-center gap-2 mt-4">
+            <button id="timerToggleBtn" onclick="toggleTimer()" class="flex-1 py-2 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
+              <i data-lucide="play" class="w-3.5 h-3.5"></i> Boshlash
+            </button>
+            <button onclick="resetTimer()" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Kundalik odatlar -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Kundalik odatlar</h3>
+            <button onclick="addNewHabitPrompt()" class="text-xs font-semibold text-accent-600 hover:underline">+ Odat</button>
+          </div>
+          <div id="habitList" class="space-y-2"></div>
+        </div>
+
+        <!-- Tezkor qaydlar -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Tezkor qaydlar</h3>
+            <span id="noteSavedStatus" class="text-[10px] text-emerald-500 font-medium">Saqlandi</span>
+          </div>
+          <textarea id="quickScratchpad" rows="3" oninput="saveScratchpad()" placeholder="G'oyalar yoki eslatmalar..."
+            class="w-full p-3 text-xs rounded-xl bg-amber-50/60 dark:bg-slate-800/70 border border-amber-200/70 dark:border-slate-700 focus:outline-none focus:border-accent-500 resize-none leading-relaxed"></textarea>
+        </div>
+
+        <!-- Faoliyat jurnali -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">Faoliyat jurnali</h3>
+          <div id="activityLogList" class="space-y-2 max-h-48 overflow-y-auto pr-1 text-xs"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- VAZIFA MODAL -->
+  <div id="taskModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <h3 id="modalTitle" class="font-display font-bold text-lg">Yangi vazifa yaratish</h3>
+        <button onclick="closeTaskModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <form id="taskForm" onsubmit="saveTaskFromModal(event)" class="p-6 overflow-y-auto space-y-4 flex-1">
+        <input type="hidden" id="taskId">
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Vazifa nomi *</label>
+          <input id="taskTitle" type="text" required placeholder="Masalan: Mobil ilova prototipini topshirish"
+            class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-accent-500 focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Batafsil tavsif</label>
+          <textarea id="taskDesc" rows="2" placeholder="Vazifa tafsilotlari..."
+            class="w-full px-3.5 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-accent-500 focus:outline-none"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Kategoriya</label>
+            <select id="taskCategory" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Ustuvorlik</label>
+            <select id="taskPriority" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none">
+              <option value="low">🟢 Past</option>
+              <option value="medium" selected>🟡 O'rta</option>
+              <option value="high">🔴 Yuqori</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Kanban holati</label>
+            <select id="taskStatus" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none">
+              <option value="todo">Kutilmoqda</option>
+              <option value="inprogress">Jarayonda</option>
+              <option value="review">Tekshiruvda</option>
+              <option value="done">Bajarildi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Muddat</label>
+            <input id="taskDueDate" type="date" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Takrorlanish</label>
+            <select id="taskRecurring" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none">
+              <option value="none">Yo'q</option>
+              <option value="daily">Har kuni</option>
+              <option value="weekly">Har hafta</option>
+              <option value="monthly">Har oy</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Vaqt (daq)</label>
+            <input id="taskEstimate" type="number" min="0" step="5" placeholder="30"
+              class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Byudjet (so'm)</label>
+            <input id="taskBudget" type="number" min="0" step="1000" placeholder="0"
+              class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Teglar (vergul bilan)</label>
+            <input id="taskTags" type="text" placeholder="dizayn, muhim, jamoa"
+              class="w-full px-3.5 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Biriktirilgan havola (URL)</label>
+            <input id="taskLink" type="url" placeholder="https://..."
+              class="w-full px-3.5 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none">
+          </div>
+        </div>
+
+        <!-- Kichik vazifalar -->
+        <div class="bg-slate-50 dark:bg-slate-800/50 p-3.5 rounded-xl border border-slate-200/70 dark:border-slate-800">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Kichik qadamlar (Checklist)</label>
+          <div class="flex gap-2 mb-2">
+            <input id="newSubtaskInput" type="text" placeholder="Qadam qo'shish..." onkeydown="if(event.key==='Enter'){event.preventDefault();addSubtaskInModal();}"
+              class="flex-1 px-3 py-1.5 text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none">
+            <button type="button" onclick="addSubtaskInModal()" class="px-3 py-1.5 rounded-lg bg-slate-800 dark:bg-slate-700 text-white text-xs font-semibold">Qo'shish</button>
+          </div>
+          <div id="modalSubtaskList" class="space-y-1.5"></div>
+        </div>
+
+        <!-- Izohlar -->
+        <div id="modalCommentsSection" class="hidden bg-slate-50 dark:bg-slate-800/50 p-3.5 rounded-xl border border-slate-200/70 dark:border-slate-800">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Izohlar tarixi</label>
+          <div id="modalCommentList" class="space-y-2 max-h-32 overflow-y-auto mb-2"></div>
+          <div class="flex gap-2">
+            <input id="newCommentInput" type="text" placeholder="Izoh yozing..." onkeydown="if(event.key==='Enter'){event.preventDefault();addCommentInModal();}"
+              class="flex-1 px-3 py-1.5 text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none">
+            <button type="button" onclick="addCommentInModal()" class="px-3 py-1.5 rounded-lg bg-accent-600 text-white text-xs font-semibold">Yuborish</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="px-6 py-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-2 bg-slate-50/50 dark:bg-slate-900">
+        <button type="button" onclick="closeTaskModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Bekor qilish</button>
+        <button type="submit" form="taskForm" class="px-5 py-2 rounded-xl bg-accent-600 hover:bg-accent-700 text-white text-sm font-semibold shadow-sm">Saqlash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHABLONLAR MODALI -->
+  <div id="templatesModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display font-bold text-lg">Tayyor loyiha shablonlari</h3>
+        <button onclick="closeTemplatesModal()" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="templatesList" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- KLAVIATURA YORLIQLARI MODALI -->
+  <div id="shortcutsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display font-bold text-lg">Klaviatura tezkor tugmalari</h3>
+        <button onclick="closeShortcutsModal()" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="space-y-2.5 text-sm">
+        <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-800"><span>Yangi vazifa</span><kbd class="px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-xs font-bold">N</kbd></div>
+        <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-800"><span>Qidiruv</span><kbd class="px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-xs font-bold">/</kbd></div>
+        <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-800"><span>Ko'rinishlar</span><kbd class="px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-xs font-bold">1 - 6</kbd></div>
+        <div class="flex justify-between py-1.5"><span>Yopish</span><kbd class="px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-xs font-bold">ESC</kbd></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+ <script src="js/script.js"></script>
 </body>
 </html>
